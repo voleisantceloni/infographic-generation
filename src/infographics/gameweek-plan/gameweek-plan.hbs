@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planificació de Jornada - Voleibol</title>
+    <style>
+        {{{mediaCss}}}
+        {{{css}}}
+    </style>
+</head>
+
+<body>
+    <div class="container">
+
+        <div class="section-title">
+            <h2>Partits Programats</h2>
+            <h2>{{gameweek}}</h2>
+        </div>
+
+        <div class="matches-section">
+            <table class="matches-table">
+                <thead>
+                    <tr>
+                        <th class="categoria-header">Categoria</th>
+                        <th class="matchup-header">Enfrontament</th>
+                        <th class="venue-header">Camp</th>
+                        <th class="datetime-header">Data i Hora</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {{#each matches}}
+                    <tr>
+                        <td class="categoria-cell">{{this.category}}</td>
+                        <td class="matchup-cell">
+                            <table class="inner-table">
+                                <tbody>
+                                    <tr>
+                                        <td class="team-name">{{this.homeTeam}}</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="team-name">{{this.awayTeam}}</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </td>
+                        <td class="venue-cell"><span class="venue-badge {{this.venue}}">{{this.venue}}</span></td>
+                        <td class="datetime-cell">
+                            <div class="datetime-info">
+                                <div class="date">{{this.date}}</div>
+                                <div class="time">{{this.time}}</div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr class="location-row">
+                        <td class="location-cell" colspan="4">
+                            <span class="location-icon">📍</span>
+                            {{#if this.locationGmaps}}
+                            <a href="{{this.locationGmaps}}" target="_blank" class="location-link">{{this.locationLabel}}</a>
+                            {{else}}
+                            <span class="location-link">{{this.locationLabel}}</span>
+                            {{/if}}
+                        </td>
+                    </tr>
+                    {{/each}}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="footer">
+            <p>{{footerText}}</p>
+        </div>
+    </div>
+</body>
+
+</html>

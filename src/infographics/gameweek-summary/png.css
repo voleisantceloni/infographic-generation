@@ -1,0 +1,8 @@
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: transparent !important;
+  width: 1080px;
+  height: 1350px;
+}

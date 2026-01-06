@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resum de Jornada - Voleibol</title>
+    <style>
+        {{{mediaCss}}}
+        {{{css}}}
+    </style>
+</head>
+
+<body>
+    <div class="container">
+
+        <div class="section-title">
+            <h2>Resultats dels Partits</h2>
+            <h2>{{gameweek}}</h2>
+        </div>
+
+        <div class="matches-section">
+
+            <table class="matches-table">
+                <thead>
+                    <tr>
+                        <th class="categoria-header">Categoria</th>
+                        <th class="resum-header">Resum del Partit</th>
+                        <th class="resultat-header">Resultat</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {{#each matches}}
+                    <tr>
+                        <td class="categoria-cell">{{this.category}}</td>
+                        <td class="resum-cell">
+                            <table class="inner-table">
+                                <tbody>
+                                    <tr>
+                                        <td class="team-name {{#if this.isHome}}own-team{{/if}}">{{this.homeTeam}}</td>
+                                        {{#each this.homeSets}}
+                                        <td class="set-score {{#if this.isWinner}}winner{{/if}}">{{this.score}}</td>
+                                        {{/each}}
+                                        <td class="sets-won {{#if this.homeIsWinner}}winner{{/if}}">{{this.homeSetsWon}}</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="team-name {{#unless this.isHome}}own-team{{/unless}}">{{this.awayTeam}}</td>
+                                        {{#each this.awaySets}}
+                                        <td class="set-score {{#if this.isWinner}}winner{{/if}}">{{this.score}}</td>
+                                        {{/each}}
+                                        <td class="sets-won {{#if this.awayIsWinner}}winner{{/if}}">{{this.awaySetsWon}}</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </td>
+                        <td class="resultat-cell"><span class="result-badge {{this.resultClass}}">{{this.result}}</span></td>
+                    </tr>
+                    {{/each}}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="footer">
+            <p>{{footerText}}</p>
+        </div>
+    </div>
+</body>
+
+</html>
