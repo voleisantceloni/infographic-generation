@@ -6,6 +6,7 @@ import MediaRenderer from '../../lib/media-renderer.js';
 import {
   TEAM_NAME,
   CLUB_NAME,
+  TEAM_DISPLAY_NAME,
   VOLLEYBALL_POINTS,
   DATE_FORMAT,
   MAX_SETS,
@@ -217,10 +218,10 @@ class GameweekSummary {
 
 
     if (batchNumber !== null) {
-      return `${year}-${month}-${day}-gameweek-summary-${batchNumber}.${extension}`;
+      return `${year}-${month}-${day}-resultats-jornada-${batchNumber}.${extension}`;
     }
 
-    return `${year}-${month}-${day}-gameweek-summary.${extension}`;
+    return `${year}-${month}-${day}-resultats-jornada.${extension}`;
   }
 
   async execute(options) {

@@ -148,10 +148,10 @@ class GameweekPlan {
 
 
     if (batchNumber !== null) {
-      return `${year}-${month}-${day}-gameweek-plan-${batchNumber}.${extension}`;
+      return `${year}-${month}-${day}-planificacio-jornada-${batchNumber}.${extension}`;
     }
 
-    return `${year}-${month}-${day}-gameweek-plan.${extension}`;
+    return `${year}-${month}-${day}-planificacio-jornada.${extension}`;
   }
 
   async execute(options) {

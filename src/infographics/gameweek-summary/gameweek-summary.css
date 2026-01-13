@@ -10,7 +10,7 @@
   --gradient-1: linear-gradient(135deg, #e63946 0%, #f77f00 100%);
   --gradient-2: linear-gradient(135deg, #e63946 0%, #ff6b6b 100%);
   --gradient-3: linear-gradient(135deg, #457b9d 0%, #a8dadc 100%);
-  
+
   /* Spacing */
   --spacing-xs: 4px;
   --spacing-sm: 8px;
@@ -20,19 +20,19 @@
   --spacing-2xl: 24px;
   --spacing-3xl: 30px;
   --spacing-4xl: 40px;
-  
+
   /* Border Radius */
   --radius-sm: 4px;
   --radius-md: 8px;
   --radius-lg: 12px;
   --radius-xl: 16px;
   --radius-round: 20px;
-  
+
   /* Shadows */
   --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
   --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.1);
   --shadow-lg: 0 10px 40px rgba(0, 0, 0, 0.1);
-  
+
   /* Typography */
   --font-size-xs: 0.75rem;
   --font-size-sm: 0.85rem;
@@ -62,6 +62,11 @@ body {
   line-height: 1.6;
 }
 
+table.print-friendly tr td,
+table.print-friendly tr th {
+  page-break-inside: avoid;
+}
+
 .container {
   width: 100%;
   max-width: 1200px;
@@ -73,22 +78,57 @@ body {
 }
 
 /* Utility Classes */
-.text-left { text-align: left; }
-.text-center { text-align: center; }
-.text-right { text-align: right; }
+.text-left {
+  text-align: left;
+}
 
-.font-bold { font-weight: 600; }
-.font-bolder { font-weight: bold; }
+.text-center {
+  text-align: center;
+}
 
-.text-primary { color: var(--primary-color); }
-.text-secondary { color: var(--secondary-color); }
-.text-success { color: var(--success-color); }
-.text-error { color: var(--error-color); }
-.text-muted { color: #6c757d; }
+.text-right {
+  text-align: right;
+}
 
-.bg-gradient-1 { background: var(--gradient-1); }
-.bg-gradient-2 { background: var(--gradient-2); }
-.bg-gradient-3 { background: var(--gradient-3); }
+.font-bold {
+  font-weight: 600;
+}
+
+.font-bolder {
+  font-weight: bold;
+}
+
+.text-primary {
+  color: var(--primary-color);
+}
+
+.text-secondary {
+  color: var(--secondary-color);
+}
+
+.text-success {
+  color: var(--success-color);
+}
+
+.text-error {
+  color: var(--error-color);
+}
+
+.text-muted {
+  color: #6c757d;
+}
+
+.bg-gradient-1 {
+  background: var(--gradient-1);
+}
+
+.bg-gradient-2 {
+  background: var(--gradient-2);
+}
+
+.bg-gradient-3 {
+  background: var(--gradient-3);
+}
 
 /* Header Section */
 .header {
@@ -316,7 +356,7 @@ body {
 }
 
 .inner-table .sets-won.winner {
-  font-weight:  bold;
+  font-weight: bold;
   font-size: var(--font-size-xl);
 }
 
